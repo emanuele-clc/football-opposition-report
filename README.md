@@ -43,6 +43,19 @@ This thesis builds an opposition report from event data (every pass, carry and s
 
 Every confirmatory test follows the same rule: the protocol (hypotheses, thresholds, decision rule) is committed **before** the single run, and result files are committed unedited. Negative results are reported. Protocols: `docs/protocol_*.md`; results: `results/`.
 
+### Exploratory follow-ups (November 2026)
+
+After feedback from an analyst and from the supervisors, four questions were studied on the same 70 StatsBomb teams. Each has its own protocol, committed before one single run, but all are **exploratory**: they explain the grades, they do not change them.
+
+| Question | Answer | Protocol · result |
+|---|---|---|
+| **A. How many matches are needed?** | The discrimination D gives the number of matches directly (Spearman-Brown). Checked against D on the first 3-20 matches of each team: median gap 0.027-0.049 (rule: below 0.10), so **the formula holds**. Passes per sequence: useful after 2 matches, reliable after 5; PPDA 9 / 28; final-third pressures 10 / 29; corners ending in a shot: never within a season. | `protocol_trust_n.md` · `exploratory_trust_n.json` |
+| **B. Does a number change with the opponent's style?** | Opponents grouped by style (k-means, k = 3 per league, past matches only). **23 of 30** statements change with the style; strongest is PPDA (+0.26, partly by construction). The groups do **not** forecast better than the single opponent (worse than the RQ2 forecast in 12 of 30). Replicated on Wyscout 2017/18, 96 teams: same label in 18 of 25, exactly on the threshold. | `protocol_opponent_model.md`, `protocol_opponent_model_wyscout.md` · `exploratory_opponent_model.json`, `exploratory_opponent_model_wyscout.json` |
+| **Red cards** | Leaving out matches with a red card changes the grade of 2 of 34 statements: D26 (height of defensive actions) goes from B to C, P16 (far-post corners) stays C with lower D. The grades are essentially unchanged. | `protocol_red_cards.md` · `exploratory_red_cards.json` |
+| **Fewer, explainable numbers** | Redundancy between statements: a core of **12** statements, 13 useful only as a hint, 5 set aside (near-duplicates, e.g. S02 and S06, rank correlation 0.96), 4 not testable. | `protocol_redundancy.md` · `exploratory_redundancy.json` |
+
+All four are shown in the app (Evidence page, "More detail"). The whole set, RQ1, RQ2 and these runs, was rerun from a clean clone on 1 December 2026 with `tests/reproduce_rq.py`: all results identical.
+
 ### Where to start reading
 
 | To see | Open |
@@ -83,7 +96,7 @@ flowchart LR
 | **Set pieces** | Corners and free kicks: delivery zones, takers, receivers, shots and goals |
 | **Transitions** | Where the ball is lost and won back, counter-press, shots in the next 10 seconds |
 | **Defending** | Pressing (PPDA), pressures by zone, shots conceded |
-| **Key players** | Who receives in the build-up, who creates danger, who takes set pieces |
+| **Key players** | Who receives in the build-up, who creates danger, who takes set pieces; ranked per 90 minutes played (at least 270 minutes) |
 | **Threat (xT)** | Which passes and carries move the ball into dangerous zones |
 
 ## Earlier results: the build-up families
