@@ -1,0 +1,786 @@
+{
+ "protocol": "docs/protocol_atypical.md",
+ "exploratory": true,
+ "development_run": true,
+ "n_teams": 9,
+ "statements": [
+  "S01",
+  "S02",
+  "S03",
+  "R09",
+  "R10",
+  "R12",
+  "P15",
+  "D25",
+  "D26",
+  "A29",
+  "A30",
+  "A31"
+ ],
+ "team_matches": {
+  "first_half": 126,
+  "second_half": 167
+ },
+ "empty_cells_set_to_zero": {
+  "S01": 0,
+  "S02": 0,
+  "S03": 0,
+  "R09": 1,
+  "R10": 1,
+  "R12": 21,
+  "P15": 3,
+  "D25": 0,
+  "D26": 0,
+  "A29": 0,
+  "A30": 0,
+  "A31": 0
+ },
+ "mcd": {
+  "location": {
+   "S01": 1.7297501385879033,
+   "S02": -0.9876733000280414,
+   "S03": -0.040269459122101246,
+   "R09": -0.031271506322797515,
+   "R10": -0.01960224315018962,
+   "R12": -0.047485930128529204,
+   "P15": 0.06249658540989359,
+   "D25": 0.0834609702963497,
+   "D26": 6.775464753328275,
+   "A29": -1.8062276693181578,
+   "A30": -0.04674260363558706,
+   "A31": -0.029067051375514175
+  },
+  "scale": {
+   "S01": 6.311882838010059,
+   "S02": 8.786527036300345,
+   "S03": 0.24731226459668762,
+   "R09": 0.4157662742306366,
+   "R10": 0.326077922711614,
+   "R12": 0.5068147187465292,
+   "P15": 0.409666329983518,
+   "D25": 0.6485903852943615,
+   "D26": 61.655379722929695,
+   "A29": 3.7316952369709364,
+   "A30": 0.6141605176571787,
+   "A31": 0.3482994376491608
+  }
+ },
+ "thresholds": {
+  "chi_square_99": 26.216967305535853,
+  "first_half_p99": 69.19485429716123
+ },
+ "flagged_share": {
+  "chi_square_99": 0.1497005988023952,
+  "first_half_p99": 0.0
+ },
+ "nominal_share": 0.010000000000000009,
+ "markers_in_second_half": {
+  "early_red": 11,
+  "early_goal": 63,
+  "big_margin": 35
+ },
+ "validation": {
+  "chi_square_99": {
+   "early_red": {
+    "n_with_marker": 11,
+    "n_reference": 83,
+    "flagged_share_with_marker": 0.5454545454545454,
+    "flagged_share_reference": 0.10843373493975904,
+    "ratio": 5.030303030303029,
+    "ci": [
+     1.8214930555555555,
+     15.76923076923077
+    ],
+    "detected": true
+   },
+   "early_goal": {
+    "n_with_marker": 63,
+    "n_reference": 83,
+    "flagged_share_with_marker": 0.15873015873015872,
+    "flagged_share_reference": 0.10843373493975904,
+    "ratio": 1.4638447971781303,
+    "ci": [
+     0.6578831948291781,
+     4.854678362573095
+    ],
+    "detected": false
+   },
+   "big_margin": {
+    "n_with_marker": 35,
+    "n_reference": 83,
+    "flagged_share_with_marker": 0.2,
+    "flagged_share_reference": 0.10843373493975904,
+    "ratio": 1.8444444444444446,
+    "ci": [
+     0.7832675438596491,
+     5.154961097461095
+    ],
+    "detected": false
+   }
+  },
+  "first_half_p99": {
+   "early_red": {
+    "n_with_marker": 11,
+    "n_reference": 83,
+    "flagged_share_with_marker": 0.0,
+    "flagged_share_reference": 0.0,
+    "ratio": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "detected": false
+   },
+   "early_goal": {
+    "n_with_marker": 63,
+    "n_reference": 83,
+    "flagged_share_with_marker": 0.0,
+    "flagged_share_reference": 0.0,
+    "ratio": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "detected": false
+   },
+   "big_margin": {
+    "n_with_marker": 35,
+    "n_reference": 83,
+    "flagged_share_with_marker": 0.0,
+    "flagged_share_reference": 0.0,
+    "ratio": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ],
+    "detected": false
+   }
+  }
+ },
+ "Q1_reading": "the method finds matches that are really unusual",
+ "Q2_detected": {
+  "early_goal": false,
+  "big_margin": false
+ },
+ "Q3": {
+  "n_flagged": 25,
+  "overlap": 0.72,
+  "reading": "same matches"
+ },
+ "flagged_matches": [
+  {
+   "team": "Napoli",
+   "date": "2016-05-14",
+   "opponent": "Frosinone",
+   "venue": "home",
+   "score": "4-0",
+   "d2": 59.40698462948348,
+   "markers": [
+    "early_red",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 4.315714346522154
+    },
+    {
+     "statement": "A31",
+     "z": 3.8019592308947447
+    },
+    {
+     "statement": "R09",
+     "z": 2.3689158773034538
+    }
+   ]
+  },
+  {
+   "team": "Arsenal",
+   "date": "2016-02-14",
+   "opponent": "Leicester City",
+   "venue": "home",
+   "score": "2-1",
+   "d2": 53.16898550659274,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 5.057703797713188
+    },
+    {
+     "statement": "A29",
+     "z": 3.0921254008915575
+    },
+    {
+     "statement": "S01",
+     "z": 3.0207692730881517
+    }
+   ]
+  },
+  {
+   "team": "Napoli",
+   "date": "2016-01-24",
+   "opponent": "Sampdoria",
+   "venue": "away",
+   "score": "4-2",
+   "d2": 52.673708210382706,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.307383827857759
+    },
+    {
+     "statement": "S01",
+     "z": -2.422525907685492
+    },
+    {
+     "statement": "A29",
+     "z": 2.4125032476320905
+    }
+   ]
+  },
+  {
+   "team": "Barcelona",
+   "date": "2016-01-30",
+   "opponent": "Atlético Madrid",
+   "venue": "home",
+   "score": "2-1",
+   "d2": 52.36229013472624,
+   "markers": [
+    "early_red",
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 2.893262278497307
+    },
+    {
+     "statement": "P15",
+     "z": 2.6972839494802656
+    },
+    {
+     "statement": "R10",
+     "z": -2.671396292534764
+    }
+   ]
+  },
+  {
+   "team": "Sassuolo",
+   "date": "2016-04-20",
+   "opponent": "Sampdoria",
+   "venue": "home",
+   "score": "0-0",
+   "d2": 44.540639670197464,
+   "markers": [
+    "early_red"
+   ],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 4.874697017678313
+    },
+    {
+     "statement": "P15",
+     "z": 4.059741854901562
+    },
+    {
+     "statement": "A30",
+     "z": 2.8261320111232444
+    }
+   ]
+  },
+  {
+   "team": "Atlético Madrid",
+   "date": "2016-03-06",
+   "opponent": "Valencia",
+   "venue": "away",
+   "score": "3-1",
+   "d2": 42.56946540063839,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.285182692402349
+    },
+    {
+     "statement": "A29",
+     "z": 2.977350612187534
+    },
+    {
+     "statement": "A30",
+     "z": 1.2545315665382732
+    }
+   ]
+  },
+  {
+   "team": "Arsenal",
+   "date": "2016-05-15",
+   "opponent": "Aston Villa",
+   "venue": "home",
+   "score": "4-0",
+   "d2": 41.79134023061109,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "S01",
+     "z": -2.7356532394673865
+    },
+    {
+     "statement": "A31",
+     "z": 2.597751923382565
+    },
+    {
+     "statement": "S02",
+     "z": 2.0943267948581696
+    }
+   ]
+  },
+  {
+   "team": "Leicester City",
+   "date": "2016-05-07",
+   "opponent": "Everton",
+   "venue": "home",
+   "score": "3-1",
+   "d2": 40.66277252658126,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 4.792842507223502
+    },
+    {
+     "statement": "A30",
+     "z": 4.1231860096361865
+    },
+    {
+     "statement": "A31",
+     "z": 2.122724247669333
+    }
+   ]
+  },
+  {
+   "team": "Barcelona",
+   "date": "2016-04-20",
+   "opponent": "RC Deportivo La Coruña",
+   "venue": "away",
+   "score": "8-0",
+   "d2": 40.11791036140333,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.432505019049535
+    },
+    {
+     "statement": "A31",
+     "z": 3.0725421377855326
+    },
+    {
+     "statement": "S02",
+     "z": 1.8261554228435195
+    }
+   ]
+  },
+  {
+   "team": "Atlético Madrid",
+   "date": "2016-04-02",
+   "opponent": "Real Betis",
+   "venue": "home",
+   "score": "5-1",
+   "d2": 34.778429369081536,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.9859757507557076
+    },
+    {
+     "statement": "D25",
+     "z": 2.4185996744200846
+    },
+    {
+     "statement": "D26",
+     "z": 1.5885286052342982
+    }
+   ]
+  },
+  {
+   "team": "Napoli",
+   "date": "2016-03-20",
+   "opponent": "Genoa",
+   "venue": "home",
+   "score": "3-1",
+   "d2": 34.3086303586975,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 3.635779701862055
+    },
+    {
+     "statement": "S01",
+     "z": 3.206289393063047
+    },
+    {
+     "statement": "R09",
+     "z": 2.615977076944046
+    }
+   ]
+  },
+  {
+   "team": "Sassuolo",
+   "date": "2016-03-11",
+   "opponent": "Juventus",
+   "venue": "away",
+   "score": "0-1",
+   "d2": 33.47262109593837,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.373549067969621
+    },
+    {
+     "statement": "S01",
+     "z": 1.4155724407053307
+    },
+    {
+     "statement": "R09",
+     "z": -1.316518273882356
+    }
+   ]
+  },
+  {
+   "team": "Barcelona",
+   "date": "2016-04-30",
+   "opponent": "Real Betis",
+   "venue": "away",
+   "score": "2-0",
+   "d2": 33.138625112393356,
+   "markers": [
+    "early_red"
+   ],
+   "top_statements": [
+    {
+     "statement": "D25",
+     "z": 2.422146597003817
+    },
+    {
+     "statement": "A31",
+     "z": 2.3648018721002675
+    },
+    {
+     "statement": "S03",
+     "z": 2.27759577785235
+    }
+   ]
+  },
+  {
+   "team": "Real Madrid",
+   "date": "2016-04-16",
+   "opponent": "Getafe",
+   "venue": "away",
+   "score": "5-1",
+   "d2": 32.363497880367255,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 3.164400282001551
+    },
+    {
+     "statement": "D25",
+     "z": 1.9914580763114074
+    },
+    {
+     "statement": "A30",
+     "z": 1.8036613888356574
+    }
+   ]
+  },
+  {
+   "team": "Sassuolo",
+   "date": "2016-05-01",
+   "opponent": "Hellas Verona",
+   "venue": "home",
+   "score": "1-0",
+   "d2": 32.29865252534214,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": 2.5055559939306025
+    },
+    {
+     "statement": "A29",
+     "z": -2.20244540651843
+    },
+    {
+     "statement": "S01",
+     "z": -2.0767240776562423
+    }
+   ]
+  },
+  {
+   "team": "Sassuolo",
+   "date": "2016-02-07",
+   "opponent": "Palermo",
+   "venue": "home",
+   "score": "2-2",
+   "d2": 31.66830415962293,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 3.899357213112384
+    },
+    {
+     "statement": "A29",
+     "z": 2.5296970939928225
+    },
+    {
+     "statement": "A31",
+     "z": 1.9610734784966057
+    }
+   ]
+  },
+  {
+   "team": "Real Madrid",
+   "date": "2016-03-20",
+   "opponent": "Sevilla",
+   "venue": "home",
+   "score": "4-0",
+   "d2": 29.197779517484292,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.8853783281006957
+    },
+    {
+     "statement": "A29",
+     "z": 2.3751074676288515
+    },
+    {
+     "statement": "A31",
+     "z": 1.752675077155128
+    }
+   ]
+  },
+  {
+   "team": "Arsenal",
+   "date": "2016-02-02",
+   "opponent": "Southampton",
+   "venue": "home",
+   "score": "0-0",
+   "d2": 29.16627926760082,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 2.8352170405772896
+    },
+    {
+     "statement": "A29",
+     "z": 2.6256249988137284
+    },
+    {
+     "statement": "A30",
+     "z": 1.45635240767609
+    }
+   ]
+  },
+  {
+   "team": "Napoli",
+   "date": "2016-02-03",
+   "opponent": "Lazio",
+   "venue": "away",
+   "score": "2-0",
+   "d2": 28.70917616949736,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 2.748456326760968
+    },
+    {
+     "statement": "R10",
+     "z": -2.0292742308160445
+    },
+    {
+     "statement": "A31",
+     "z": -1.9732072312207363
+    }
+   ]
+  },
+  {
+   "team": "Sassuolo",
+   "date": "2016-01-24",
+   "opponent": "Bologna",
+   "venue": "home",
+   "score": "0-2",
+   "d2": 28.601193203237923,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 2.750344838278482
+    },
+    {
+     "statement": "P15",
+     "z": -1.764267279526864
+    },
+    {
+     "statement": "R10",
+     "z": 1.348099071888388
+    }
+   ]
+  },
+  {
+   "team": "Sassuolo",
+   "date": "2016-02-02",
+   "opponent": "AS Roma",
+   "venue": "home",
+   "score": "0-2",
+   "d2": 28.2837300073559,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 3.362201381396832
+    },
+    {
+     "statement": "P15",
+     "z": -1.821859993922719
+    },
+    {
+     "statement": "A29",
+     "z": 1.620988629881268
+    }
+   ]
+  },
+  {
+   "team": "Barcelona",
+   "date": "2016-04-02",
+   "opponent": "Real Madrid",
+   "venue": "home",
+   "score": "1-2",
+   "d2": 27.95381257403827,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": -2.386274883554255
+    },
+    {
+     "statement": "R09",
+     "z": -2.3744190159141976
+    },
+    {
+     "statement": "S03",
+     "z": -2.0667137002570746
+    }
+   ]
+  },
+  {
+   "team": "Barcelona",
+   "date": "2016-03-03",
+   "opponent": "Rayo Vallecano",
+   "venue": "away",
+   "score": "5-1",
+   "d2": 27.820750529886805,
+   "markers": [
+    "early_red",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 2.740672320380606
+    },
+    {
+     "statement": "A29",
+     "z": 2.6368113457510525
+    },
+    {
+     "statement": "P15",
+     "z": -1.890875459422442
+    }
+   ]
+  },
+  {
+   "team": "Atlético Madrid",
+   "date": "2016-01-30",
+   "opponent": "Barcelona",
+   "venue": "away",
+   "score": "1-2",
+   "d2": 27.25447584832495,
+   "markers": [
+    "early_red",
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "S01",
+     "z": -3.3996063735980835
+    },
+    {
+     "statement": "R12",
+     "z": 1.5280303990609603
+    },
+    {
+     "statement": "R10",
+     "z": 1.1589206718339293
+    }
+   ]
+  },
+  {
+   "team": "Leicester City",
+   "date": "2016-05-01",
+   "opponent": "Manchester United",
+   "venue": "away",
+   "score": "1-1",
+   "d2": 26.64856507979092,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "D26",
+     "z": -2.115800600817003
+    },
+    {
+     "statement": "S01",
+     "z": -2.030999909145875
+    },
+    {
+     "statement": "S03",
+     "z": -1.527712366027392
+    }
+   ]
+  }
+ ]
+}
