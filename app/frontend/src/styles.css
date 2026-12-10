@@ -2670,6 +2670,18 @@ footer {
   font-size: 13.5px;
   line-height: 1.4;
 }
+/* "How it is chosen" under each heading of the coach sheet, and the number behind each key player. */
+.coach-block p.coach-how {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--sticker-ink-2);
+}
+.coach-why {
+  display: block;
+  font-size: 12px;
+  color: var(--sticker-ink-2);
+}
 .coach-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2714,6 +2726,30 @@ footer {
 .gp-ev > span {
   display: block;
   margin-top: 3px;
+}
+/* A hint explained in steps (hint cards, coach brief, coach sheet): small label, then the text, each on its own line. */
+.hint-steps {
+  margin: 6px 0 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.hint-steps dt {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sticker-ink-2);
+}
+.hint-steps dd {
+  margin: 2px 0 0;
+}
+.hint-steps ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.brief-title {
+  margin: 0;
 }
 .grade-warn {
   font-size: 13px;
@@ -3483,6 +3519,14 @@ a.grade:focus-visible {
 }
 .ev-items li.sel {
   background: rgba(255, 210, 63, 0.35);
+}
+/* Why this number got its letter: always visible, on its own line under the name. */
+.ev-why {
+  order: 10;
+  flex-basis: 100%;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--sticker-ink-2);
 }
 .ev-inapp {
   font-size: 11px;

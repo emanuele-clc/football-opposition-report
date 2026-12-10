@@ -149,6 +149,9 @@ export default function Overview({
                 {fam.fam} · {pc(fam.share)} of {phase === "build-up" ? "build-up" : "advanced"} sequences
               </h2>
               <p>{famLine(fam)}</p>
+              {clips.length > 0 && (
+                <p>{`Why these clips: the ${clips.length} sequences closest to the average of ${fam.fam}, so the most typical ones. Not the best ones and not the goals.`}</p>
+              )}
               {!events && (
                 <p>
                   Replays need the raw event files: start the app on the data folder that holds them (ev/).
@@ -179,7 +182,7 @@ export default function Overview({
                 </span>
                 <span className="kp-body">
                   <p className="kp-say">
-                    <GradeMark g={r.grade} none={!r.statement} />
+                    <GradeMark g={r.grade} none={!r.statement} id={r.statement} />
                     {phrase(r)}
                   </p>
                   <span className="kp-fig-row">

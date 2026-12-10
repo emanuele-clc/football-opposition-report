@@ -738,16 +738,69 @@ export const GRADE_SAYS: Record<Grade, string> = {
   C: "Passes only one of the two checks: it differs between teams or it helps to guess the next match, not both.",
   D: "Passes neither check: do not rely on it to prepare a match.",
 };
-export const NOT_GRADED = "Not graded: this kind of number was not part of the check on unseen teams.";
+/* Why one number got its letter, from the two checks of the protocol (docs/protocol_evidence_grade.md):
+   teams differ = D (0.7 high, 0.5 medium), next match = lower end of the skill interval (0.10 strong, above 0 weak). */
+export function gradeWhy(r: { grade: Grade; discrimination: string; forecast: string }): string {
+  const differ =
+    r.discrimination === "high"
+      ? "Teams differ a lot in this number."
+      : r.discrimination === "medium"
+        ? "Teams differ somewhat in this number."
+        : r.discrimination === "low"
+          ? "Teams differ little in this number: it is mostly chance."
+          : "";
+  const next =
+    r.forecast === "strong"
+      ? "The season so far predicts the next match clearly better than the league average."
+      : r.forecast === "weak"
+        ? "The season so far predicts the next match only a little better than the league average."
+        : "The season so far does not predict the next match better than the league average.";
+  const so: Record<Grade, string> = {
+    A: "Both checks passed clearly, so A.",
+    B:
+      r.forecast === "strong"
+        ? "For an A teams should differ more, so B."
+        : "For an A the forecast should be clearly better, so B.",
+    C: "Only one of the two checks passed, so C.",
+    D: "Neither check passed, so D.",
+  };
+  // families (F07, F08) have no common value across teams: the protocol grades them on the forecast only (strong B, weak C)
+  const fam = r.discrimination === "n/a" ? `Each team has its own families, so only the forecast counts, so ${r.grade}.` : "";
+  return [differ, next, fam || so[r.grade]].filter(Boolean).join(" ");
+}
+
+/* Short form for lists under a grade heading: the two checks only, the letter is already the heading. */
+export function gradeWhyShort(r: { discrimination: string; forecast: string }): string {
+  const differ =
+    r.discrimination === "high"
+      ? "Teams differ a lot"
+      : r.discrimination === "medium"
+        ? "Teams differ somewhat"
+        : r.discrimination === "low"
+          ? "Teams differ little (mostly chance)"
+          : "Families: only the forecast counts";
+  const next =
+    r.forecast === "strong"
+      ? "Next match: clearly better than the league average"
+      : r.forecast === "weak"
+        ? "Next match: a little better than the league average"
+        : "Next match: no better than the league average";
+  return `${differ} · ${next}`;
+}
+
+export const NOT_GRADED ="Not graded: this kind of number was not part of the check on unseen teams.";
 /* g null + none: the number has no graded statement, so it says so instead of sitting unmarked next to graded ones. */
-export function GradeMark({ g, href, none }: { g?: Grade | null; href?: string; none?: boolean }) {
+/* id = the graded statement (S02, D23...): the tooltip then says why this number got its letter, not only what the letter means. */
+export function GradeMark({ g, href, none, id }: { g?: Grade | null; href?: string; none?: boolean; id?: string | null }) {
+  const st = useStatements();
   if (!g)
     return none ? (
       <span className="grade g-none" title={NOT_GRADED} role="img" aria-label={NOT_GRADED}>
         –
       </span>
     ) : null;
-  const label = `Grade ${g}: ${GRADE_TITLE[g]}. ${GRADE_SAYS[g]}`;
+  const r = id ? st?.[id] : undefined;
+  const label = `Grade ${g}: ${GRADE_TITLE[g]}. ${r ? gradeWhy(r) : GRADE_SAYS[g]}`;
   return href ? (
     <a className={`grade g-${g}`} href={href} title={label} aria-label={label}>
       {g}
@@ -759,10 +812,63 @@ export function GradeMark({ g, href, none }: { g?: Grade | null; href?: string; 
   );
 }
 
+/* One hint explained in steps, each on its own line: why it shows up, the numbers behind it, how reliable it is, what to watch on video.
+   Used by the hint cards, the coach brief and the coach sheet, so a hint reads the same everywhere. */
+export function HintSteps({
+  why,
+  numbers,
+  look,
+  grade,
+}: {
+  why?: string;
+  numbers?: string[];
+  look?: string;
+  grade?: Grade | null;
+}) {
+  return (
+    <dl className="hint-steps">
+      {why && (
+        <>
+          <dt>Why</dt>
+          <dd>{why}</dd>
+        </>
+      )}
+      {numbers && numbers.length > 0 && (
+        <>
+          <dt>The numbers</dt>
+          <dd>
+            <ul>
+              {numbers.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </dd>
+        </>
+      )}
+      {grade !== undefined && (
+        <>
+          <dt>How reliable</dt>
+          <dd>
+            {grade
+              ? `${grade}: ${GRADE_TITLE[grade]}. ${GRADE_SAYS[grade]}`
+              : "No grade (–): this number was not part of the reliability check, so we cannot say how much to trust it. Check it on video."}
+          </dd>
+        </>
+      )}
+      {look && (
+        <>
+          <dt>What to watch on video</dt>
+          <dd>{look}</dd>
+        </>
+      )}
+    </dl>
+  );
+}
+
 /* Graded statements for views that show sheet numbers (not ranks): read once per session from /api/evidence.
    null while loading or when the results file is missing, so no mark is drawn rather than a wrong "not graded". */
 let evidenceOnce: Promise<Evidence> | null = null;
-export function useGrades() {
+function useEvidenceOnce() {
   const [ev, setEv] = useState<Evidence | null>(null);
   useEffect(() => {
     let live = true;
@@ -771,6 +877,14 @@ export function useGrades() {
       live = false;
     };
   }, []);
+  return ev;
+}
+function useStatements() {
+  const ev = useEvidenceOnce();
+  return ev?.available ? (ev.statements ?? null) : null;
+}
+export function useGrades() {
+  const ev = useEvidenceOnce();
   if (!ev?.available || !ev.statements) return null;
   const st = ev.statements;
   return { n: ev.n_teams ?? 0, of: (id: string): Grade | null => st[id]?.grade ?? null };
@@ -806,7 +920,7 @@ export function RankRow({ r, current }: { r: Rank; current: string }) {
   return (
     <div className="rank-row">
       <span className="lab">
-        <GradeMark g={r.grade} href={evidenceHref(current, r.statement)} none={!r.statement} />
+        <GradeMark g={r.grade} href={evidenceHref(current, r.statement)} none={!r.statement} id={r.statement} />
         {r.label}
         {r.ci && (
           <small>

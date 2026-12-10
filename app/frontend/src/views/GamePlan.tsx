@@ -2,7 +2,7 @@
    Hints say where to look, not what will work. */
 import { useEffect, useState, type CSSProperties } from "react";
 import { api, type GamePlan as Plan, type GPEvents, type TeamData, type TeamSummary, type Versus } from "../api";
-import { evidenceHref, Explain, GRADE_SAYS, GradeKey, GradeMark, Icon } from "../charts";
+import { evidenceHref, Explain, GRADE_SAYS, GradeKey, GradeMark, HintSteps, Icon } from "../charts";
 import { Note, Pitch, Replay, plain } from "../charts";
 import { PROVIDER_NAME } from "../provider";
 import { fmt, place } from "../format";
@@ -464,15 +464,18 @@ export default function GamePlan({
                     ? P.brief.priorities.length
                       ? P.brief.priorities
                       : [
-                          `No rule fired: nothing in ${d.team}'s numbers is at the extremes. Prepare as usual and use the video.`,
+                          {
+                            title: `No rule fired: nothing in ${d.team}'s numbers is at the extremes. Prepare as usual and use the video.`,
+                          },
                         ]
                     : P.brief.phases[topic].lines
                   ).map((l, i) => (
                     <li key={i}>
-                      {topic === "priorities" && P.brief.priorities.length > 0 && (
-                        <GradeMark g={P.brief.priority_grades?.[i]} href={evidenceHref(d.key)} none />
-                      )}
-                      {l}
+                      <p className="brief-title">
+                        {l.why && <GradeMark g={l.grade} href={evidenceHref(d.key)} none />}
+                        <b>{l.title}</b>
+                      </p>
+                      <HintSteps why={l.why} numbers={l.numbers} look={l.look} grade={l.why ? (l.grade ?? null) : undefined} />
                     </li>
                   ))}
                 </ol>
@@ -526,12 +529,12 @@ export default function GamePlan({
                           you vs them
                         </span>
                       )}
-                      <h3 style={{ margin: "2px 0 6px" }} title={h.why}>
+                      <h3 style={{ margin: "2px 0 6px" }}>
                         <GradeMark g={h.grade} href={evidenceHref(d.key)} none />
                         {h.title}
                       </h3>
                       {h.grade === "D" && <p className="grade-warn">{`Grade D: ${GRADE_SAYS.D}`}</p>}
-                      <p>{h.look}</p>
+                      <HintSteps why={h.why} numbers={h.numbers} look={h.look} grade={h.grade ?? null} />
                       <a href={`#/${d.key}/${h.tab}`} style={{ fontWeight: 650, fontSize: 13 }}>
                         Check in {TAB_LABEL[h.tab] ?? h.tab} →
                       </a>
@@ -705,7 +708,8 @@ More detail: coach brief by phase, key players, matches to watch first, where pr
                 <p className="s-muted" style={{ fontSize: 12.5, margin: "4px 0 8px" }}>
                   {P.mine ? (
                     <>
-                      Their matches against {P.watch_first.rule}: the closest to how {P.mine} defends.
+                      Their matches against {P.watch_first.rule}: the closest to how {P.mine} defends.{" "}
+                      {`Why these matches: they show how ${d.team} played against a defence like yours. Closest first.`}
                     </>
                   ) : (
                     <>

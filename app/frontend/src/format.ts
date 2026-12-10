@@ -14,6 +14,7 @@ export const ordinal = (n: number) => {
 export const place = (r: number, of: number) => {
   if (r === 1) return `highest of ${of}`;
   if (r === of) return `lowest of ${of}`;
-  return `${ordinal(r)} highest of ${of}`;
+  // the lower half reads from the bottom: "2nd lowest of 11", not "10th highest of 11"
+  return r <= (of + 1) / 2 ? `${ordinal(r)} highest of ${of}` : `${ordinal(of - r + 1)} lowest of ${of}`;
 };
 export const clock = (m: number, s: number) => `${m}:${String(s).padStart(2, "0")}`;

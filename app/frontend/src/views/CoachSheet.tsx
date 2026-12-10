@@ -1,7 +1,7 @@
 /* One A4 page for the coach, made from the same numbers as the game plan. */
 import { useEffect, useState } from "react";
 import { api, type GamePlan as Plan, type GPEvents, type TeamData } from "../api";
-import { GradeMark, Icon, Pitch } from "../charts";
+import { GradeMark, HintSteps, Icon, Pitch } from "../charts";
 import { fmt, place } from "../format";
 import { PROVIDER, PROVIDER_NAME } from "../provider";
 import { Shape } from "./GamePlan";
@@ -85,14 +85,18 @@ export default function CoachSheet({ d }: { d: TeamData }) {
 
       <section className="coach-block">
         <h2>What matters</h2>
+        <p className="coach-how">{`How it is chosen: a point shows up when ${d.team} is among the ${P.k} highest or lowest of the ${P.teams_in_folder} teams in this folder for a number.${P.brief.priorities.length > 1 ? ` The ${P.brief.priorities.length} shown are the most extreme ones.` : ""}`}</p>
         <ol>
           {(P.brief.priorities.length
             ? P.brief.priorities
-            : ["Nothing in their numbers is at the extremes: prepare as usual and use the video."]
+            : [{ title: "Nothing in their numbers is at the extremes: prepare as usual and use the video." }]
           ).map((t, i) => (
             <li key={i}>
-              {P.brief.priorities.length > 0 && <GradeMark g={P.brief.priority_grades?.[i]} none />}
-              {t}
+              <p className="brief-title">
+                {t.why && <GradeMark g={t.grade} none />}
+                <b>{t.title}</b>
+              </p>
+              <HintSteps why={t.why} numbers={t.numbers} look={t.look} grade={t.why ? (t.grade ?? null) : undefined} />
             </li>
           ))}
         </ol>
@@ -101,6 +105,7 @@ export default function CoachSheet({ d }: { d: TeamData }) {
       <div className="coach-grid">
         <section className="coach-block">
           <h2>How they play</h2>
+          <p className="coach-how">{`How it is chosen: the 5 numbers where ${d.team} is furthest from the middle of the ${P.teams_in_folder} teams here. The letter says how reliable the number is (A best, D worst; – not checked).`}</p>
           <ul>
             {P.profile.slice(0, 5).map((r) => (
               <li key={r.id}>
@@ -113,6 +118,11 @@ export default function CoachSheet({ d }: { d: TeamData }) {
         </section>
         <section className="coach-block">
           <h2>Key players</h2>
+          <p className="coach-how">
+            {E?.ranked_by === "per90"
+              ? `How it is chosen: for each role, the player with the highest number per 90 minutes, among players with at least ${E.min_minutes ?? 0} minutes.`
+              : "How it is chosen: for each role, the player with the highest number in the season."}
+          </p>
           <ul>
             {[
               ["buildup", "Build-up goes through"],
@@ -121,6 +131,8 @@ export default function CoachSheet({ d }: { d: TeamData }) {
               ["losses", "Loses the ball in own half"],
             ].map(([id, l]) => {
               const p = role(id);
+              const unit = E?.players.find((r) => r.id === id)?.unit ?? "";
+              const per90 = E?.ranked_by === "per90" && p?.per90 != null;
               return p ? (
                 <li key={id}>
                   {l}:{" "}
@@ -129,6 +141,13 @@ export default function CoachSheet({ d }: { d: TeamData }) {
                     {p.player}
                   </b>
                   {p.keeper ? " (GK)" : ""}
+                  <small className="coach-why">
+                    {per90
+                      ? `${fmt(p.per90!, id === "xg" ? "num2" : "num")} ${unit} per 90 minutes (${p.minutes} minutes played).`
+                      : `${fmt(p.total, id === "xg" ? "num2" : "num")} ${unit} in the season.`}
+                    {id === "losses" && p.keeper ? " A goalkeeper here is mostly long balls that do not arrive." : ""}
+                    {id === "losses" && !p.keeper ? " Players who have the ball most also lose it most: read it with build-up." : ""}
+                  </small>
                 </li>
               ) : null;
             })}
@@ -136,17 +155,19 @@ export default function CoachSheet({ d }: { d: TeamData }) {
         </section>
         <section className="coach-block">
           <h2>Pressing them</h2>
+          <p className="coach-how">
+            How it is chosen: their own half split into 9 zones; for each zone, how many of their passes under pressure
+            arrive, compared with the other teams in the same zone. Shown: the zone with the biggest gap (at least 5
+            points and 40 passes). Not graded.
+          </p>
           <p>
             {weak ? (
               <>
-                <GradeMark none />
                 Weakest zone under pressure:{" "}
                 <b>
-                  {weak.y0 === 0 ? "left" : weak.y0 < 30 ? "centre" : "right"},{" "}
-                  {weak.x0 === 0 ? "around their box" : weak.x0 === 20 ? "their own third" : "just inside their half"}
+                  {`${weak.y0 === 0 ? "left" : weak.y0 < 30 ? "centre" : "right"}, ${weak.x0 === 0 ? "around their own box" : weak.x0 === 20 ? "in their own third" : "just inside their half"}`}
                 </b>
-                : {Math.round(100 * weak.up_completion)}% completed vs {Math.round(100 * (weak.ref_completion ?? 0))}%
-                for other teams ({weak.under_pressure} passes under pressure there).
+                . {`They complete ${Math.round(100 * weak.up_completion)}% of passes there, the other teams ${Math.round(100 * (weak.ref_completion ?? 0))}% (${weak.under_pressure} passes under pressure).`}
               </>
             ) : (
               <>No own-half zone where they are clearly worse than other teams under pressure.</>
@@ -155,6 +176,7 @@ export default function CoachSheet({ d }: { d: TeamData }) {
         </section>
         <section className="coach-block">
           <h2>Goals</h2>
+          <p className="coach-how">{`All their goals in the ${d.matches} matches, own goals included. After the name: how the move started.`}</p>
           <p>
             {gf ?? "–"} scored, {ga ?? "–"} conceded.
             {slot ? (
@@ -186,6 +208,7 @@ export default function CoachSheet({ d }: { d: TeamData }) {
       {P.watch_first && (
         <section className="coach-block">
           <h2>Watch first</h2>
+          <p className="coach-how">{`How they are chosen: ${P.watch_first.rule}.`}</p>
           <ol>
             {P.watch_first.matches.slice(0, 3).map((m) => (
               <li key={m.match}>

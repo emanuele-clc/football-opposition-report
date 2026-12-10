@@ -183,9 +183,9 @@ export default function SetPieces({
                   {k.n} {plural}
                 </h2>
                 <p>
-                  {G && <GradeMark g={kind === "Corner" ? G.of("P14") : null} href={evidenceHref(d.key, "P14")} none />}
+                  {G && <GradeMark g={kind === "Corner" ? G.of("P14") : null} href={evidenceHref(d.key, "P14")} none id="P14" />}
                   {k.per_match.toFixed(1)} per match ·{" "}
-                  {G && <GradeMark g={kind === "Corner" ? G.of("P17") : null} href={evidenceHref(d.key, "P17")} none />}
+                  {G && <GradeMark g={kind === "Corner" ? G.of("P17") : null} href={evidenceHref(d.key, "P17")} none id="P17" />}
                   shot after {pc(k.shot)} ({ci(k.shot_ci)}) · goals {k.goals}
                   {k.xg != null ? ` · mean xG ${k.xg.toFixed(3)}` : ""}
                 </p>
@@ -194,8 +194,8 @@ export default function SetPieces({
                   <p>
                     Replaying {clips[idx].detail}.{" "}
                     {onlyGoals && goalRows.length
-                      ? "Only the ones that ended in a goal."
-                      : "Ones that ended in a shot come first."}
+                      ? "Why these clips: only the ones that ended in a goal, most recent first."
+                      : "Why these clips: the 10 most recent, the ones that ended in a shot first."}
                   </p>
                 )}
               </div>

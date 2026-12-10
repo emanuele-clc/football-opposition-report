@@ -126,8 +126,8 @@ export default function Restarts({
                   {custom
                     ? "Replaying"
                     : onlyGoals && goalRows.length
-                      ? "Replaying the goals:"
-                      : "Replaying the most recent:"}{" "}
+                      ? "Why these clips: only the ones that ended in a goal, most recent first. Replaying:"
+                      : "Why these clips: the 10 most recent. Replaying:"}{" "}
                   {clips[idx].detail}.
                 </p>
               )}
@@ -177,6 +177,7 @@ export default function Restarts({
                             g={STATEMENT[kind]?.[m] ? G.of(STATEMENT[kind][m]) : null}
                             href={evidenceHref(d.key, STATEMENT[kind]?.[m])}
                             none
+                            id={STATEMENT[kind]?.[m]}
                           />
                         )}
                         {label}

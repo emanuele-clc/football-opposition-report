@@ -340,6 +340,14 @@ export interface Versus {
     improvement: number | null;
   }[];
 }
+/* One point of the coach brief: what, why, the numbers behind it, what to watch. Plain lines have only a title. */
+export interface BriefLine {
+  title: string;
+  why?: string;
+  numbers?: string[];
+  look?: string;
+  grade?: Grade | null;
+}
 export interface GamePlan {
   opponent: string;
   mine: string | null;
@@ -348,9 +356,9 @@ export interface GamePlan {
   k: number;
   brief: {
     intro: string;
-    priorities: string[];
+    priorities: BriefLine[];
     priority_grades?: (Grade | null)[];
-    phases: Record<"with_ball" | "without_ball" | "transitions" | "set_pieces", { title: string; lines: string[] }>;
+    phases: Record<"with_ball" | "without_ball" | "transitions" | "set_pieces", { title: string; lines: BriefLine[] }>;
   };
   formations: { opponent: GPFormations | null; mine: GPFormations | null };
   profile: GPEvidence[];
@@ -402,6 +410,7 @@ export interface GamePlan {
     tab: string;
     evidence: GPEvidence[];
     grade?: Grade | null;
+    numbers?: string[];
   }[];
   opp_past: {
     split: string;

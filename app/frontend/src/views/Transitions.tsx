@@ -123,11 +123,11 @@ export default function Transitions({
           <div className="replay-cap">
             <div>
               <h2 id="lo-h">
-                {G && <GradeMark g={G.of("T18")} href={evidenceHref(d.key, "T18")} />}
+                {G && <GradeMark g={G.of("T18")} href={evidenceHref(d.key, "T18")} id="T18" />}
                 {l.per_match.toFixed(1)} losses per match
               </h2>
               <p>
-                {G && <GradeMark g={G.of("T20")} href={evidenceHref(d.key, "T20")} />}
+                {G && <GradeMark g={G.of("T20")} href={evidenceHref(d.key, "T20")} id="T20" />}
                 Ball regained within 5 s after {pc(l.regain5)} ({ci(l.regain5_ci)}); opponent shoots within 10 s after{" "}
                 {pc(l.conceded10)} ({ci(l.conceded10_ci)}). Last 5 matches: {T.last5.losses_per_match.toFixed(1)} per
                 match, regained {pc(T.last5.regain5)}.
@@ -152,7 +152,7 @@ export default function Transitions({
                 {r.per_match.toFixed(1)} recoveries per match
               </h2>
               <p>
-                {G && <GradeMark g={G.of("T22")} href={evidenceHref(d.key, "T22")} />}
+                {G && <GradeMark g={G.of("T22")} href={evidenceHref(d.key, "T22")} id="T22" />}
                 Shot within 10 s after {pc(r.shot10)} ({ci(r.shot10_ci)}). Final third:{" "}
                 {r.by_third["final third"]?.per_match.toFixed(1) ?? "–"} per match
                 {r.by_third["final third"]?.per_match_ci
@@ -210,7 +210,7 @@ export default function Transitions({
                     ? which.startsWith("Loss")
                       ? " Only losses after which the opponent scored within 10 s."
                       : " Only recoveries followed by a goal within 10 s."
-                    : ""}
+                    : " Why these clips: the 10 most recent."}
                 </p>
               </div>
             )}

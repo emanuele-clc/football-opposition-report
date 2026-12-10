@@ -231,17 +231,19 @@ def build(opp_key, my_key, teams, ranks, load):
                  for r in mu["per_match"][-5:]]
         return {"most_used": most_used[:4], "last5": last5, "matches": len(fs)}
 
-    def ev(R, ids):
-        """The numbers behind a hint, as shown in the app."""
+    def ev(R, ids, key):
+        """The numbers behind a hint, as shown in the app, with the average of the other teams here (so the analyst sees why it fired)."""
         out = []
         for i in ids:
             if i in R:
                 r = R[i]
-                out.append({"id": i, "label": r["label"], "value": r["value"], "unit": r["unit"], "rank": r["rank"], "of": r["of"], "grade": r.get("grade")})
+                others = [t["value"] for t in r["teams"] if t["key"] != key]
+                out.append({"id": i, "label": r["label"], "value": r["value"], "unit": r["unit"], "rank": r["rank"], "of": r["of"], "grade": r.get("grade"),
+                            "avg": sum(others) / len(others) if others else None})
         return out
 
-    def held(terms, R, at):
-        return ev(R, [i for i, w in terms if at(i, w)])
+    def held(terms, R, at, key):
+        return ev(R, [i for i, w in terms if at(i, w)], key)
 
     def worst(es):
         # The hint's grade is the weakest grade among the opponent numbers that made it fire (the condition, not the context lines).
@@ -254,12 +256,13 @@ def build(opp_key, my_key, teams, ranks, load):
         if not cond(O, M):
             continue
         if side == "opp":
-            evid = ev(OR, ids)
+            evid = ev(OR, ids, opp_key)
             grade = worst(evid[:1])
         else:
-            evid = [{**e, "team": "opponent"} for e in held(ids["opponent"], OR, O)] + [{**e, "team": "you"} for e in held(ids["you"], MR, M)]
+            evid = [{**e, "team": "opponent"} for e in held(ids["opponent"], OR, O, opp_key)] + [{**e, "team": "you"} for e in held(ids["you"], MR, M, my_key)]
             grade = worst([e for e in evid if e["team"] == "opponent"])
-        hints.append({"id": hid, "side": side, "title": title, "why": why, "look": look, "tab": tab, "evidence": evid, "grade": grade})
+        hints.append({"id": hid, "side": side, "title": title, "why": why, "look": look, "tab": tab, "evidence": evid, "grade": grade,
+                      "numbers": [number_line(e) for e in evid]})
 
     pz = pressure_zones(opp_key, ref, load)
     ph = pressure_hint(pz)
@@ -333,6 +336,25 @@ def fmt(v, unit):
     return f"{v:.1f}"
 
 
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def number_line(e):
+    """One number behind a hint, in words: 'Goal kicks played short: 62%, highest of 14, average of the other teams 41%'."""
+    hi = e["rank"] <= (e["of"] + 1) / 2
+    pos = e["rank"] if hi else e["of"] - e["rank"] + 1
+    place = f"{'' if pos == 1 else ordinal(pos) + ' '}{'highest' if hi else 'lowest'} of {e['of']}"
+    label = f"{e['label']} (you)" if e.get("team") == "you" else e["label"]
+    avg = f", average of the other teams {fmt(e['avg'], e['unit'])}" if e.get("avg") is not None else ""
+    return f"{label}: {fmt(e['value'], e['unit'])}, {place}{avg}"
+
+
+def explained(h):
+    """A hint as one item of the brief, kept in parts so the page can show what, why, the numbers and what to check on separate lines."""
+    return {"title": h["title"], "why": h["why"], "numbers": h.get("numbers") or [], "look": h["look"], "grade": h.get("grade")}
+
+
 def brief(hints, past, opp, mine):
     """Same hints, as a plan by phase. Priority: 'you vs them' hints first, then hints where the opponent is the most extreme team of the folder."""
 
@@ -343,18 +365,18 @@ def brief(hints, past, opp, mine):
     phases = {}
     for ph, ids in PHASE.items():
         hs = sorted([h for h in hints if h["id"] in ids], key=prio, reverse=True)
-        lines = [f"{h['title']}. {h['look']}" for h in hs]
+        lines = [explained(h) for h in hs]
         if ph == "without_ball":
             for p in past:
                 if p["split"] == "Opponent pressing":
-                    lines.append(f"Their past matches: {p['label']} {fmt(p['a'], p['unit'])} per match {p['ga']} and {fmt(p['b'], p['unit'])} {p['gb']} ({p['n_a']} and {p['n_b']} matches).")
+                    lines.append({"title": f"Their past matches: {p['label']} {fmt(p['a'], p['unit'])} per match {p['ga']} and {fmt(p['b'], p['unit'])} {p['gb']} ({p['n_a']} and {p['n_b']} matches)."})
         if not lines:
-            lines = [f"Nothing stands out in {opp}'s numbers for this phase: prepare as usual and check on video."]
+            lines = [{"title": f"Nothing stands out in {opp}'s numbers for this phase: prepare as usual and check on video."}]
         phases[ph] = {"title": PHASE_TITLE[ph], "lines": lines}
     top = sorted(hints, key=prio, reverse=True)[:3]
     for_mine = f" for {mine}" if mine else ""
     return {
-        "priorities": [f"{h['title']}. {h['look']}" for h in top],
+        "priorities": [explained(h) for h in top],
         "priority_grades": [h.get("grade") for h in top],
         "phases": phases,
         "intro": f"Plan against {opp}{for_mine}, from {len(hints)} hints. Written by fixed rules from the numbers on this page, offline; hints to check on video, not tested advice.",

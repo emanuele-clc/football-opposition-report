@@ -1,7 +1,7 @@
 /* The A-D grades: how much each number of the report can be trusted, and why. */
 import { useEffect, useRef, useState } from "react";
 import { api, type Evidence as EvData, type EvStatement, type Grade, type TeamData, type TrustN } from "../api";
-import { Explain, GRADE_SAYS, GRADE_TITLE, GradeMark, Note, plain } from "../charts";
+import { Explain, GRADE_SAYS, GRADE_TITLE, GradeMark, gradeWhy, gradeWhyShort, Note, plain } from "../charts";
 import { pc } from "../format";
 import { PROVIDER } from "../provider";
 
@@ -432,7 +432,7 @@ export default function Evidence({ d, focus }: { d: TeamData; focus: string }) {
               </div>
               <p className="ev-bucket-says">{GRADE_SAYS[g]}</p>
               <ul className="ev-items">
-                {byGrade(g).map(([id]) => (
+                {byGrade(g).map(([id, r]) => (
                   <li
                     key={id}
                     ref={(el) => {
@@ -441,6 +441,7 @@ export default function Evidence({ d, focus }: { d: TeamData; focus: string }) {
                     className={id === hot ? "sel" : undefined}
                   >
                     {NAME[id]}
+                    <small className="ev-why" title={gradeWhy(r)}>{gradeWhyShort(r)}</small>
                     {ev.shown_in_app?.[id] && <span className="ev-inapp">in this app</span>}
                     {other(id) && other(id) !== g && (
                       <span className="ev-other" title={`Graded ${other(id)} on ${PNAME[OTHER]} data`}>

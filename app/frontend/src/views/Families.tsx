@@ -112,6 +112,9 @@ export default function Families({
               </h2>
               <p>{famLine(fam)}</p>
               {mode === "replay" && clips[idx] && <p>Replaying {clips[idx].detail}.</p>}
+              {mode === "replay" && clips.length > 0 && (
+                <p>{`Why these clips: the ${clips.length} sequences closest to the average of ${fam.fam}, so the most typical ones. Not the best ones and not the goals.`}</p>
+              )}
               {mode === "network" && (
                 <p>
                   Completed passes between players inside the {fam.fam} sequences; each player at the average place
@@ -141,7 +144,7 @@ export default function Families({
             </div>
             <dl>
               <dt>
-                {G && <GradeMark g={G.of(shareId)} href={evidenceHref(d.key, shareId)} none />}
+                {G && <GradeMark g={G.of(shareId)} href={evidenceHref(d.key, shareId)} none id={shareId} />}
                 Share (95%)
               </dt>
               <dd>{ci(fam.share_ci)}</dd>

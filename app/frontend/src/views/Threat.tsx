@@ -196,7 +196,7 @@ export default function Threat({
       <section className="section" aria-labelledby="xw-h">
         <div className="section-head">
           <h2 id="xw-h">Watch the biggest moves</h2>
-          <Explain>The season's passes and carries with the largest xT added, replayed with the possession around them.</Explain>
+          <Explain>Why these clips: the 12 passes and carries of the season with the largest xT added, replayed with the possession around them. With "Only goals": the same, but only in possessions that ended in a goal.</Explain>
           <GoalToggle count={goals && goalRows.length} on={onlyGoals} set={setOnlyGoals} />
         </div>
         <div className="layout-split">
