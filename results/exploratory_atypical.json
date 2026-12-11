@@ -1,0 +1,2188 @@
+{
+ "protocol": "docs/protocol_atypical.md",
+ "exploratory": true,
+ "development_run": false,
+ "n_teams": 70,
+ "statements": [
+  "S01",
+  "S02",
+  "S03",
+  "R09",
+  "R10",
+  "R12",
+  "P15",
+  "D25",
+  "D26",
+  "A29",
+  "A30",
+  "A31"
+ ],
+ "team_matches": {
+  "first_half": 979,
+  "second_half": 1293
+ },
+ "empty_cells_set_to_zero": {
+  "S01": 0,
+  "S02": 0,
+  "S03": 0,
+  "R09": 2,
+  "R10": 2,
+  "R12": 142,
+  "P15": 48,
+  "D25": 0,
+  "D26": 0,
+  "A29": 0,
+  "A30": 0,
+  "A31": 0
+ },
+ "mcd": {
+  "location": {
+   "S01": 0.19399610409905912,
+   "S02": -1.2971996971641906,
+   "S03": -0.006667938333276922,
+   "R09": -0.02443886973984388,
+   "R10": 0.0126615623116685,
+   "R12": -0.023970023928413974,
+   "P15": -0.06008334493653703,
+   "D25": -0.0050899785570605975,
+   "D26": 0.909927189948801,
+   "A29": -0.53279652959472,
+   "A30": -0.036640417070687374,
+   "A31": -0.046668447109687275
+  },
+  "scale": {
+   "S01": 8.218665169047513,
+   "S02": 6.726109246611774,
+   "S03": 0.2261951308137606,
+   "R09": 0.4553254877759434,
+   "R10": 0.2858621224289012,
+   "R12": 0.5191161013328046,
+   "P15": 0.3676668105617842,
+   "D25": 0.7012086743619467,
+   "D26": 68.20473068325653,
+   "A29": 4.036715995825579,
+   "A30": 0.59572358237436,
+   "A31": 0.3783092491533534
+  }
+ },
+ "thresholds": {
+  "chi_square_99": 26.216967305535853,
+  "first_half_p99": 40.75308300810487
+ },
+ "flagged_share": {
+  "chi_square_99": 0.06419180201082754,
+  "first_half_p99": 0.013147718484145398
+ },
+ "nominal_share": 0.010000000000000009,
+ "markers_in_second_half": {
+  "early_red": 58,
+  "early_goal": 406,
+  "big_margin": 220
+ },
+ "validation": {
+  "chi_square_99": {
+   "early_red": {
+    "n_with_marker": 58,
+    "n_reference": 736,
+    "flagged_share_with_marker": 0.08620689655172414,
+    "flagged_share_reference": 0.051630434782608696,
+    "ratio": 1.6696914700544465,
+    "ci": [
+     0.29278772428511635,
+     4.065643015323977
+    ],
+    "detected": false
+   },
+   "early_goal": {
+    "n_with_marker": 406,
+    "n_reference": 736,
+    "flagged_share_with_marker": 0.07881773399014778,
+    "flagged_share_reference": 0.051630434782608696,
+    "ratio": 1.526575058335494,
+    "ci": [
+     0.9594847644500641,
+     2.4922990568932972
+    ],
+    "detected": false
+   },
+   "big_margin": {
+    "n_with_marker": 220,
+    "n_reference": 736,
+    "flagged_share_with_marker": 0.11363636363636363,
+    "flagged_share_reference": 0.051630434782608696,
+    "ratio": 2.200956937799043,
+    "ci": [
+     1.0979946680426556,
+     4.031145473073122
+    ],
+    "detected": true
+   }
+  },
+  "first_half_p99": {
+   "early_red": {
+    "n_with_marker": 58,
+    "n_reference": 736,
+    "flagged_share_with_marker": 0.05172413793103448,
+    "flagged_share_reference": 0.001358695652173913,
+    "ratio": 38.06896551724138,
+    "ci": [
+     0.0,
+     NaN
+    ],
+    "detected": false
+   },
+   "early_goal": {
+    "n_with_marker": 406,
+    "n_reference": 736,
+    "flagged_share_with_marker": 0.029556650246305417,
+    "flagged_share_reference": 0.001358695652173913,
+    "ratio": 21.753694581280786,
+    "ci": [
+     4.8784722584289195,
+     NaN
+    ],
+    "detected": true
+   },
+   "big_margin": {
+    "n_with_marker": 220,
+    "n_reference": 736,
+    "flagged_share_with_marker": 0.05,
+    "flagged_share_reference": 0.001358695652173913,
+    "ratio": 36.800000000000004,
+    "ci": [
+     7.455675911341134,
+     NaN
+    ],
+    "detected": true
+   }
+  }
+ },
+ "Q1_reading": "the method does not see the most obvious unusual matches",
+ "Q2_detected": {
+  "early_goal": false,
+  "big_margin": true
+ },
+ "Q3": {
+  "n_flagged": 83,
+  "overlap": 0.6144578313253012,
+  "reading": "same matches"
+ },
+ "flagged_matches": [
+  {
+   "team": "Paris Saint-Germain",
+   "date": "2016-03-13",
+   "opponent": "Troyes",
+   "venue": "away",
+   "score": "9-0",
+   "d2": 81.55914648564637,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 6.932362553268669
+    },
+    {
+     "statement": "R09",
+     "z": 2.20888044165981
+    },
+    {
+     "statement": "A29",
+     "z": 2.1482014961782996
+    }
+   ]
+  },
+  {
+   "team": "Fiorentina",
+   "date": "2016-04-24",
+   "opponent": "Juventus",
+   "venue": "home",
+   "score": "1-2",
+   "d2": 57.561178241686505,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.488073456517671
+    },
+    {
+     "statement": "S02",
+     "z": 3.052417110136003
+    },
+    {
+     "statement": "A30",
+     "z": 2.1503925651731044
+    }
+   ]
+  },
+  {
+   "team": "Toulouse",
+   "date": "2016-03-12",
+   "opponent": "Bordeaux",
+   "venue": "home",
+   "score": "4-0",
+   "d2": 54.10473743409179,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 5.857700083054606
+    },
+    {
+     "statement": "A29",
+     "z": 2.3255320999102786
+    },
+    {
+     "statement": "S02",
+     "z": 1.5230317636281723
+    }
+   ]
+  },
+  {
+   "team": "Sporting Gijón",
+   "date": "2016-01-22",
+   "opponent": "Real Sociedad",
+   "venue": "home",
+   "score": "5-1",
+   "d2": 53.611223745281265,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 6.144369489150198
+    },
+    {
+     "statement": "D26",
+     "z": -1.5763236536563423
+    },
+    {
+     "statement": "A31",
+     "z": 1.321066785773472
+    }
+   ]
+  },
+  {
+   "team": "Torino",
+   "date": "2016-05-08",
+   "opponent": "Napoli",
+   "venue": "home",
+   "score": "1-2",
+   "d2": 53.563538055662185,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -5.803458417853385
+    },
+    {
+     "statement": "R09",
+     "z": 3.2421884522999687
+    },
+    {
+     "statement": "P15",
+     "z": 2.1814462028593367
+    }
+   ]
+  },
+  {
+   "team": "Valencia",
+   "date": "2016-04-20",
+   "opponent": "Eibar",
+   "venue": "home",
+   "score": "4-0",
+   "d2": 52.6017411515475,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -5.280590187851913
+    },
+    {
+     "statement": "R09",
+     "z": 3.2744031541306247
+    },
+    {
+     "statement": "A30",
+     "z": 2.332284856774626
+    }
+   ]
+  },
+  {
+   "team": "AS Roma",
+   "date": "2016-02-02",
+   "opponent": "Sassuolo",
+   "venue": "away",
+   "score": "2-0",
+   "d2": 52.101851592699155,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -6.054753174577825
+    },
+    {
+     "statement": "S03",
+     "z": -1.7849536943076596
+    },
+    {
+     "statement": "S02",
+     "z": 1.762046624646889
+    }
+   ]
+  },
+  {
+   "team": "Lyon",
+   "date": "2016-03-06",
+   "opponent": "Guingamp",
+   "venue": "home",
+   "score": "5-1",
+   "d2": 49.7826403583251,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 4.844733575458276
+    },
+    {
+     "statement": "S02",
+     "z": 1.7935595454925095
+    },
+    {
+     "statement": "R12",
+     "z": -1.451097025361307
+    }
+   ]
+  },
+  {
+   "team": "Rayo Vallecano",
+   "date": "2016-05-08",
+   "opponent": "Real Sociedad",
+   "venue": "away",
+   "score": "1-2",
+   "d2": 49.01420464590898,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 5.462934421667792
+    },
+    {
+     "statement": "S01",
+     "z": 2.707273263106432
+    },
+    {
+     "statement": "D26",
+     "z": 2.395545406181468
+    }
+   ]
+  },
+  {
+   "team": "Liverpool",
+   "date": "2016-02-14",
+   "opponent": "Aston Villa",
+   "venue": "away",
+   "score": "6-0",
+   "d2": 47.50701248219663,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 4.73760099394142
+    },
+    {
+     "statement": "R09",
+     "z": 2.4290977487173984
+    },
+    {
+     "statement": "A30",
+     "z": 2.017476776630594
+    }
+   ]
+  },
+  {
+   "team": "Paris Saint-Germain",
+   "date": "2016-04-29",
+   "opponent": "Rennes",
+   "venue": "home",
+   "score": "4-0",
+   "d2": 46.42258473981522,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 4.788742777782604
+    },
+    {
+     "statement": "R10",
+     "z": -3.2799264401949304
+    },
+    {
+     "statement": "A29",
+     "z": 3.0722306383453337
+    }
+   ]
+  },
+  {
+   "team": "Lazio",
+   "date": "2016-01-24",
+   "opponent": "Chievo",
+   "venue": "home",
+   "score": "4-1",
+   "d2": 44.76241687446431,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 4.449683767887203
+    },
+    {
+     "statement": "P15",
+     "z": 3.1303422657558957
+    },
+    {
+     "statement": "A29",
+     "z": 2.5301473039912814
+    }
+   ]
+  },
+  {
+   "team": "Celta Vigo",
+   "date": "2016-02-07",
+   "opponent": "Sevilla",
+   "venue": "home",
+   "score": "1-1",
+   "d2": 44.315985178496966,
+   "markers": [
+    "early_red"
+   ],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 4.6948296400433245
+    },
+    {
+     "statement": "A29",
+     "z": 3.156008157813619
+    },
+    {
+     "statement": "S03",
+     "z": -1.823002739167878
+    }
+   ]
+  },
+  {
+   "team": "Lyon",
+   "date": "2016-05-07",
+   "opponent": "AS Monaco",
+   "venue": "home",
+   "score": "6-1",
+   "d2": 43.46408047896032,
+   "markers": [
+    "early_red",
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 4.3409257400381245
+    },
+    {
+     "statement": "P15",
+     "z": 3.215050550881609
+    },
+    {
+     "statement": "A29",
+     "z": 2.2304110507679433
+    }
+   ]
+  },
+  {
+   "team": "Lyon",
+   "date": "2016-02-06",
+   "opponent": "Angers",
+   "venue": "away",
+   "score": "3-0",
+   "d2": 42.4085934921036,
+   "markers": [
+    "early_red",
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 3.5257098403489495
+    },
+    {
+     "statement": "S02",
+     "z": 3.4804269552253215
+    },
+    {
+     "statement": "D25",
+     "z": 2.799814967711719
+    }
+   ]
+  },
+  {
+   "team": "Palermo",
+   "date": "2016-02-21",
+   "opponent": "AS Roma",
+   "venue": "away",
+   "score": "0-5",
+   "d2": 41.75227080026435,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -5.565705538299318
+    },
+    {
+     "statement": "R12",
+     "z": 1.868228098088885
+    },
+    {
+     "statement": "A29",
+     "z": -1.5438921752773378
+    }
+   ]
+  },
+  {
+   "team": "AC Milan",
+   "date": "2016-05-01",
+   "opponent": "Frosinone",
+   "venue": "home",
+   "score": "3-3",
+   "d2": 41.24220675927612,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 4.89436439881573
+    },
+    {
+     "statement": "A29",
+     "z": 1.8832730478436486
+    },
+    {
+     "statement": "S01",
+     "z": -1.6495036267296803
+    }
+   ]
+  },
+  {
+   "team": "Sevilla",
+   "date": "2016-02-21",
+   "opponent": "Rayo Vallecano",
+   "venue": "away",
+   "score": "2-2",
+   "d2": 39.63064228866989,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 4.613449889275845
+    },
+    {
+     "statement": "P15",
+     "z": -2.412078131789343
+    },
+    {
+     "statement": "A29",
+     "z": 1.5565318629046698
+    }
+   ]
+  },
+  {
+   "team": "Liverpool",
+   "date": "2016-04-20",
+   "opponent": "Everton",
+   "venue": "home",
+   "score": "4-0",
+   "d2": 38.21036614132387,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 4.690862731027126
+    },
+    {
+     "statement": "A31",
+     "z": 3.0799151413867154
+    },
+    {
+     "statement": "A30",
+     "z": 2.998226940264258
+    }
+   ]
+  },
+  {
+   "team": "Tottenham Hotspur",
+   "date": "2016-02-28",
+   "opponent": "Swansea City",
+   "venue": "home",
+   "score": "2-1",
+   "d2": 37.99801536689888,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 4.188103985306836
+    },
+    {
+     "statement": "D25",
+     "z": 3.0716480618139035
+    },
+    {
+     "statement": "A31",
+     "z": 2.8299261226077266
+    }
+   ]
+  },
+  {
+   "team": "Stade de Reims",
+   "date": "2016-03-19",
+   "opponent": "Guingamp",
+   "venue": "home",
+   "score": "0-1",
+   "d2": 37.75141700966559,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 4.590678596229145
+    },
+    {
+     "statement": "D25",
+     "z": 3.913896380041452
+    },
+    {
+     "statement": "S01",
+     "z": 2.6936218013066897
+    }
+   ]
+  },
+  {
+   "team": "Olympique de Marseille",
+   "date": "2016-05-14",
+   "opponent": "Troyes",
+   "venue": "away",
+   "score": "1-1",
+   "d2": 37.58879238296499,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "D25",
+     "z": 4.351519292521578
+    },
+    {
+     "statement": "A31",
+     "z": 4.059814712003602
+    },
+    {
+     "statement": "D26",
+     "z": 2.4141523228917574
+    }
+   ]
+  },
+  {
+   "team": "Inter Milan",
+   "date": "2016-02-20",
+   "opponent": "Sampdoria",
+   "venue": "home",
+   "score": "3-1",
+   "d2": 36.98095189044827,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.247674480172849
+    },
+    {
+     "statement": "D25",
+     "z": -2.2937206673104047
+    },
+    {
+     "statement": "S01",
+     "z": -2.280469828148215
+    }
+   ]
+  },
+  {
+   "team": "Levante UD",
+   "date": "2016-01-31",
+   "opponent": "Sevilla",
+   "venue": "away",
+   "score": "1-3",
+   "d2": 36.84989796816096,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 3.315689103229915
+    },
+    {
+     "statement": "R12",
+     "z": 2.964833167380985
+    },
+    {
+     "statement": "A31",
+     "z": 2.420660584350469
+    }
+   ]
+  },
+  {
+   "team": "AS Roma",
+   "date": "2016-04-20",
+   "opponent": "Torino",
+   "venue": "home",
+   "score": "3-2",
+   "d2": 36.56906269405308,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "D25",
+     "z": 3.4178139458280548
+    },
+    {
+     "statement": "R10",
+     "z": -2.0285707592470787
+    },
+    {
+     "statement": "A31",
+     "z": -1.4529998498644234
+    }
+   ]
+  },
+  {
+   "team": "Empoli",
+   "date": "2016-05-07",
+   "opponent": "Inter Milan",
+   "venue": "away",
+   "score": "1-2",
+   "d2": 35.59053975838012,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.471228393368326
+    },
+    {
+     "statement": "P15",
+     "z": 2.0718678727031037
+    },
+    {
+     "statement": "D25",
+     "z": 1.5964884055447965
+    }
+   ]
+  },
+  {
+   "team": "Everton",
+   "date": "2016-02-13",
+   "opponent": "West Bromwich Albion",
+   "venue": "home",
+   "score": "0-1",
+   "d2": 35.40215413946563,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 4.577058992353839
+    },
+    {
+     "statement": "A31",
+     "z": 3.228977812298968
+    },
+    {
+     "statement": "D26",
+     "z": 2.9802864558053477
+    }
+   ]
+  },
+  {
+   "team": "AS Roma",
+   "date": "2016-05-14",
+   "opponent": "AC Milan",
+   "venue": "away",
+   "score": "3-1",
+   "d2": 34.94209152102708,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.156555060524891
+    },
+    {
+     "statement": "A31",
+     "z": 2.7166158699261853
+    },
+    {
+     "statement": "A30",
+     "z": 2.5627711085171563
+    }
+   ]
+  },
+  {
+   "team": "Troyes",
+   "date": "2016-05-14",
+   "opponent": "Olympique de Marseille",
+   "venue": "home",
+   "score": "1-1",
+   "d2": 34.91928205469242,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 3.09772686466459
+    },
+    {
+     "statement": "D26",
+     "z": -3.08014192163407
+    },
+    {
+     "statement": "R12",
+     "z": 2.2764720738594555
+    }
+   ]
+  },
+  {
+   "team": "Liverpool",
+   "date": "2016-05-15",
+   "opponent": "West Bromwich Albion",
+   "venue": "away",
+   "score": "1-1",
+   "d2": 34.470887555552736,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 3.6509724892243636
+    },
+    {
+     "statement": "R10",
+     "z": -3.390035337657078
+    },
+    {
+     "statement": "S02",
+     "z": 1.8409083452088304
+    }
+   ]
+  },
+  {
+   "team": "Liverpool",
+   "date": "2016-02-02",
+   "opponent": "Leicester City",
+   "venue": "away",
+   "score": "0-2",
+   "d2": 34.40409416797299,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 3.847281180252385
+    },
+    {
+     "statement": "R10",
+     "z": -2.4122875091060876
+    },
+    {
+     "statement": "R09",
+     "z": 1.5552508152663
+    }
+   ]
+  },
+  {
+   "team": "Norwich City",
+   "date": "2016-05-07",
+   "opponent": "Manchester United",
+   "venue": "home",
+   "score": "0-1",
+   "d2": 33.685327266453605,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "S03",
+     "z": 2.7682688352226075
+    },
+    {
+     "statement": "D25",
+     "z": -2.3288178552520202
+    },
+    {
+     "statement": "R09",
+     "z": 1.7987731578527448
+    }
+   ]
+  },
+  {
+   "team": "Sunderland",
+   "date": "2016-01-13",
+   "opponent": "Swansea City",
+   "venue": "away",
+   "score": "4-2",
+   "d2": 33.1843307840651,
+   "markers": [
+    "early_red",
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 2.5775951815519704
+    },
+    {
+     "statement": "S02",
+     "z": 2.2639578849001816
+    },
+    {
+     "statement": "A30",
+     "z": 2.1357410312136142
+    }
+   ]
+  },
+  {
+   "team": "AS Roma",
+   "date": "2016-01-24",
+   "opponent": "Juventus",
+   "venue": "away",
+   "score": "0-1",
+   "d2": 33.01520985747143,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 3.231343786022599
+    },
+    {
+     "statement": "R12",
+     "z": 2.846140572620647
+    },
+    {
+     "statement": "S03",
+     "z": -2.0385995848843947
+    }
+   ]
+  },
+  {
+   "team": "AFC Bournemouth",
+   "date": "2016-05-07",
+   "opponent": "West Bromwich Albion",
+   "venue": "home",
+   "score": "1-1",
+   "d2": 32.75402475616037,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -3.611993132278726
+    },
+    {
+     "statement": "R09",
+     "z": 2.1344955202487874
+    },
+    {
+     "statement": "S03",
+     "z": 1.670384534599038
+    }
+   ]
+  },
+  {
+   "team": "Lille",
+   "date": "2016-04-16",
+   "opponent": "Gazélec Ajaccio",
+   "venue": "away",
+   "score": "4-2",
+   "d2": 32.601860664757275,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.612262879581753
+    },
+    {
+     "statement": "A30",
+     "z": 1.4717985565037546
+    },
+    {
+     "statement": "D26",
+     "z": -1.4349818377708623
+    }
+   ]
+  },
+  {
+   "team": "Paris Saint-Germain",
+   "date": "2016-05-14",
+   "opponent": "Nantes",
+   "venue": "home",
+   "score": "4-0",
+   "d2": 32.42333448916253,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 2.9639396139543623
+    },
+    {
+     "statement": "R09",
+     "z": 2.715606299599992
+    },
+    {
+     "statement": "A31",
+     "z": 2.040882444823298
+    }
+   ]
+  },
+  {
+   "team": "OGC Nice",
+   "date": "2016-01-31",
+   "opponent": "Stade Malherbe Caen",
+   "venue": "away",
+   "score": "0-2",
+   "d2": 32.36436987179449,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 4.575009942797649
+    },
+    {
+     "statement": "D25",
+     "z": 3.0195570491206167
+    },
+    {
+     "statement": "A30",
+     "z": 1.9692120101407848
+    }
+   ]
+  },
+  {
+   "team": "Udinese",
+   "date": "2016-04-30",
+   "opponent": "Torino",
+   "venue": "home",
+   "score": "1-5",
+   "d2": 32.25003229830392,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 3.2211115554892302
+    },
+    {
+     "statement": "D25",
+     "z": 2.7917471402515934
+    },
+    {
+     "statement": "S01",
+     "z": -1.450172504434269
+    }
+   ]
+  },
+  {
+   "team": "Manchester United",
+   "date": "2016-02-28",
+   "opponent": "Arsenal",
+   "venue": "home",
+   "score": "3-2",
+   "d2": 32.207227702411494,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 3.1613468759485266
+    },
+    {
+     "statement": "R10",
+     "z": -2.8763804903780597
+    },
+    {
+     "statement": "S01",
+     "z": -2.6783981276052753
+    }
+   ]
+  },
+  {
+   "team": "Levante UD",
+   "date": "2016-05-08",
+   "opponent": "Atlético Madrid",
+   "venue": "home",
+   "score": "2-1",
+   "d2": 32.18469024496042,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "S01",
+     "z": 2.432291201686647
+    },
+    {
+     "statement": "S02",
+     "z": 2.4093127986733167
+    },
+    {
+     "statement": "D26",
+     "z": -2.1273035077608276
+    }
+   ]
+  },
+  {
+   "team": "Málaga",
+   "date": "2016-05-02",
+   "opponent": "Levante UD",
+   "venue": "home",
+   "score": "3-1",
+   "d2": 31.350215731407516,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A31",
+     "z": 3.7171530604354808
+    },
+    {
+     "statement": "A29",
+     "z": 3.006122359686734
+    },
+    {
+     "statement": "S03",
+     "z": -2.345544334437577
+    }
+   ]
+  },
+  {
+   "team": "Atalanta",
+   "date": "2016-03-20",
+   "opponent": "Bologna",
+   "venue": "home",
+   "score": "2-0",
+   "d2": 31.337931296505005,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.177140014582745
+    },
+    {
+     "statement": "R10",
+     "z": -2.857382326781149
+    },
+    {
+     "statement": "D25",
+     "z": -2.0163177671268877
+    }
+   ]
+  },
+  {
+   "team": "AC Milan",
+   "date": "2016-01-31",
+   "opponent": "Inter Milan",
+   "venue": "home",
+   "score": "3-0",
+   "d2": 31.268863652266532,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 3.701577466142221
+    },
+    {
+     "statement": "A31",
+     "z": 1.8625622738400223
+    },
+    {
+     "statement": "R09",
+     "z": -1.8561629047348864
+    }
+   ]
+  },
+  {
+   "team": "Angers",
+   "date": "2016-03-19",
+   "opponent": "Lorient",
+   "venue": "home",
+   "score": "5-1",
+   "d2": 31.024820862332515,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 4.334439739923277
+    },
+    {
+     "statement": "A29",
+     "z": 2.3094723908988315
+    },
+    {
+     "statement": "S02",
+     "z": -1.3458401212187685
+    }
+   ]
+  },
+  {
+   "team": "Sevilla",
+   "date": "2016-03-13",
+   "opponent": "Villarreal",
+   "venue": "home",
+   "score": "4-2",
+   "d2": 30.948160775538575,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.479249148705489
+    },
+    {
+     "statement": "R09",
+     "z": 1.7743953330152056
+    },
+    {
+     "statement": "S02",
+     "z": 1.7213102707033412
+    }
+   ]
+  },
+  {
+   "team": "Lyon",
+   "date": "2016-01-09",
+   "opponent": "Troyes",
+   "venue": "home",
+   "score": "4-1",
+   "d2": 30.55275900345295,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -3.1276284069001514
+    },
+    {
+     "statement": "R09",
+     "z": 3.0747978037149264
+    },
+    {
+     "statement": "P15",
+     "z": 2.1824548053201243
+    }
+   ]
+  },
+  {
+   "team": "Troyes",
+   "date": "2016-03-19",
+   "opponent": "Stade Malherbe Caen",
+   "venue": "away",
+   "score": "1-2",
+   "d2": 30.432920427140775,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.686643321457294
+    },
+    {
+     "statement": "A29",
+     "z": -1.9602087676123257
+    },
+    {
+     "statement": "S02",
+     "z": -1.5110607173413004
+    }
+   ]
+  },
+  {
+   "team": "AS Roma",
+   "date": "2016-03-19",
+   "opponent": "Inter Milan",
+   "venue": "home",
+   "score": "1-1",
+   "d2": 29.959512984379668,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.441805947786184
+    },
+    {
+     "statement": "D26",
+     "z": 1.7343148887543736
+    },
+    {
+     "statement": "S01",
+     "z": 1.5707080765097232
+    }
+   ]
+  },
+  {
+   "team": "West Ham United",
+   "date": "2016-04-20",
+   "opponent": "Watford",
+   "venue": "home",
+   "score": "3-1",
+   "d2": 29.942322614873927,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.895535998854248
+    },
+    {
+     "statement": "P15",
+     "z": 2.0897903363303176
+    },
+    {
+     "statement": "S03",
+     "z": 1.1305706795810166
+    }
+   ]
+  },
+  {
+   "team": "Chelsea",
+   "date": "2016-05-15",
+   "opponent": "Leicester City",
+   "venue": "home",
+   "score": "1-1",
+   "d2": 29.627055168138043,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -3.291458979399543
+    },
+    {
+     "statement": "R09",
+     "z": 2.6602193519460426
+    },
+    {
+     "statement": "D25",
+     "z": -1.6352193306540428
+    }
+   ]
+  },
+  {
+   "team": "Saint-Étienne",
+   "date": "2016-04-09",
+   "opponent": "Troyes",
+   "venue": "home",
+   "score": "1-0",
+   "d2": 29.47747938591312,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 3.457010918594436
+    },
+    {
+     "statement": "D25",
+     "z": 2.8853060163228115
+    },
+    {
+     "statement": "S03",
+     "z": 1.4842456889936988
+    }
+   ]
+  },
+  {
+   "team": "West Ham United",
+   "date": "2016-02-02",
+   "opponent": "Aston Villa",
+   "venue": "home",
+   "score": "2-0",
+   "d2": 29.3586308139369,
+   "markers": [
+    "early_red"
+   ],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 3.4789920657490567
+    },
+    {
+     "statement": "R09",
+     "z": 3.254391563421053
+    },
+    {
+     "statement": "A29",
+     "z": 2.546424070994626
+    }
+   ]
+  },
+  {
+   "team": "Everton",
+   "date": "2016-01-13",
+   "opponent": "Manchester City",
+   "venue": "away",
+   "score": "0-0",
+   "d2": 29.096121119664726,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 3.7343268724947536
+    },
+    {
+     "statement": "D26",
+     "z": -2.381763120840712
+    },
+    {
+     "statement": "S01",
+     "z": -2.031771595312784
+    }
+   ]
+  },
+  {
+   "team": "Manchester United",
+   "date": "2016-03-02",
+   "opponent": "Watford",
+   "venue": "home",
+   "score": "1-0",
+   "d2": 29.079860043337987,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 4.718706676962752
+    },
+    {
+     "statement": "R10",
+     "z": 1.4761097349087542
+    },
+    {
+     "statement": "S03",
+     "z": 1.173487384863906
+    }
+   ]
+  },
+  {
+   "team": "Chelsea",
+   "date": "2016-02-27",
+   "opponent": "Southampton",
+   "venue": "away",
+   "score": "2-1",
+   "d2": 29.010563772748444,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 3.428666733583821
+    },
+    {
+     "statement": "A31",
+     "z": 2.4762670492797936
+    },
+    {
+     "statement": "R10",
+     "z": -2.43008643538179
+    }
+   ]
+  },
+  {
+   "team": "Carpi",
+   "date": "2016-05-08",
+   "opponent": "Lazio",
+   "venue": "home",
+   "score": "1-3",
+   "d2": 28.993540445537036,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 3.9507117782212244
+    },
+    {
+     "statement": "A30",
+     "z": 3.488544752782764
+    },
+    {
+     "statement": "A31",
+     "z": 2.617198312144109
+    }
+   ]
+  },
+  {
+   "team": "Torino",
+   "date": "2016-01-24",
+   "opponent": "Fiorentina",
+   "venue": "away",
+   "score": "0-2",
+   "d2": 28.964223298289564,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.204851224768628
+    },
+    {
+     "statement": "R09",
+     "z": 2.644963493407998
+    },
+    {
+     "statement": "R12",
+     "z": -1.1890860417726636
+    }
+   ]
+  },
+  {
+   "team": "OGC Nice",
+   "date": "2016-05-07",
+   "opponent": "Saint-Étienne",
+   "venue": "home",
+   "score": "2-0",
+   "d2": 28.86835855330124,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "D25",
+     "z": 3.0036158205010097
+    },
+    {
+     "statement": "A31",
+     "z": 2.74228533612874
+    },
+    {
+     "statement": "P15",
+     "z": 2.708000529509806
+    }
+   ]
+  },
+  {
+   "team": "Lazio",
+   "date": "2016-02-11",
+   "opponent": "Hellas Verona",
+   "venue": "home",
+   "score": "5-2",
+   "d2": 28.788144531052424,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.875825541343411
+    },
+    {
+     "statement": "A31",
+     "z": 2.490114538607346
+    },
+    {
+     "statement": "S02",
+     "z": 2.3034220737666713
+    }
+   ]
+  },
+  {
+   "team": "Levante UD",
+   "date": "2016-03-13",
+   "opponent": "Valencia",
+   "venue": "home",
+   "score": "1-0",
+   "d2": 28.652865645100217,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -4.552351202294165
+    },
+    {
+     "statement": "A31",
+     "z": 1.6434061453031596
+    },
+    {
+     "statement": "R09",
+     "z": 1.3446471727662386
+    }
+   ]
+  },
+  {
+   "team": "AFC Bournemouth",
+   "date": "2016-03-20",
+   "opponent": "Tottenham Hotspur",
+   "venue": "away",
+   "score": "0-3",
+   "d2": 28.390185530835627,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "S03",
+     "z": 3.1467111299781676
+    },
+    {
+     "statement": "R10",
+     "z": -2.895578038234907
+    },
+    {
+     "statement": "A29",
+     "z": -1.970682490907737
+    }
+   ]
+  },
+  {
+   "team": "Lazio",
+   "date": "2016-04-10",
+   "opponent": "Palermo",
+   "venue": "away",
+   "score": "3-0",
+   "d2": 28.376039221217344,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 2.339923089428291
+    },
+    {
+     "statement": "R09",
+     "z": 2.030755839281163
+    },
+    {
+     "statement": "S02",
+     "z": 1.9391606957567473
+    }
+   ]
+  },
+  {
+   "team": "Montpellier",
+   "date": "2016-05-07",
+   "opponent": "Rennes",
+   "venue": "home",
+   "score": "2-0",
+   "d2": 28.351725071995855,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 4.369517654948919
+    },
+    {
+     "statement": "R09",
+     "z": 2.0000053308966854
+    },
+    {
+     "statement": "R12",
+     "z": 1.3109267455257296
+    }
+   ]
+  },
+  {
+   "team": "Empoli",
+   "date": "2016-03-19",
+   "opponent": "Palermo",
+   "venue": "home",
+   "score": "0-0",
+   "d2": 28.327241513514217,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 3.2890550950059776
+    },
+    {
+     "statement": "D25",
+     "z": -1.9451855074521032
+    },
+    {
+     "statement": "R10",
+     "z": 1.7433665723660414
+    }
+   ]
+  },
+  {
+   "team": "Lille",
+   "date": "2015-12-19",
+   "opponent": "Toulouse",
+   "venue": "away",
+   "score": "1-1",
+   "d2": 28.320268787798785,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 4.0249870613691625
+    },
+    {
+     "statement": "A29",
+     "z": 3.2256048894836167
+    },
+    {
+     "statement": "D26",
+     "z": 2.172582766509929
+    }
+   ]
+  },
+  {
+   "team": "OGC Nice",
+   "date": "2016-04-10",
+   "opponent": "Rennes",
+   "venue": "home",
+   "score": "3-0",
+   "d2": 28.291629793505113,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -2.5995530647250287
+    },
+    {
+     "statement": "A30",
+     "z": 2.5090321361654255
+    },
+    {
+     "statement": "R09",
+     "z": -1.477093700816703
+    }
+   ]
+  },
+  {
+   "team": "Inter Milan",
+   "date": "2016-04-03",
+   "opponent": "Torino",
+   "venue": "home",
+   "score": "1-2",
+   "d2": 28.181334350671108,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "D25",
+     "z": 2.47741003964181
+    },
+    {
+     "statement": "S02",
+     "z": 2.407662441243659
+    },
+    {
+     "statement": "P15",
+     "z": -1.8552672458838086
+    }
+   ]
+  },
+  {
+   "team": "Troyes",
+   "date": "2016-02-20",
+   "opponent": "AS Monaco",
+   "venue": "away",
+   "score": "1-3",
+   "d2": 28.00070217103809,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R09",
+     "z": 3.4514346571023107
+    },
+    {
+     "statement": "R10",
+     "z": -3.138769793396338
+    },
+    {
+     "statement": "S02",
+     "z": 2.4890045418439533
+    }
+   ]
+  },
+  {
+   "team": "Empoli",
+   "date": "2016-04-20",
+   "opponent": "Hellas Verona",
+   "venue": "home",
+   "score": "1-0",
+   "d2": 27.773278910420654,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "P15",
+     "z": 2.2651746092901788
+    },
+    {
+     "statement": "A30",
+     "z": 1.9123005700937339
+    },
+    {
+     "statement": "D26",
+     "z": -1.9110612267244131
+    }
+   ]
+  },
+  {
+   "team": "Villarreal",
+   "date": "2016-05-08",
+   "opponent": "RC Deportivo La Coruña",
+   "venue": "home",
+   "score": "0-2",
+   "d2": 27.656593985528232,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 3.322754863742175
+    },
+    {
+     "statement": "P15",
+     "z": 2.14248016906101
+    },
+    {
+     "statement": "R09",
+     "z": 2.1013385287170885
+    }
+   ]
+  },
+  {
+   "team": "Bologna",
+   "date": "2016-04-16",
+   "opponent": "Torino",
+   "venue": "home",
+   "score": "0-1",
+   "d2": 27.532020538691455,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "D25",
+     "z": 3.7691620853645835
+    },
+    {
+     "statement": "S02",
+     "z": 2.287055558987963
+    },
+    {
+     "statement": "D26",
+     "z": 1.5749200354749022
+    }
+   ]
+  },
+  {
+   "team": "Inter Milan",
+   "date": "2016-02-03",
+   "opponent": "Chievo",
+   "venue": "home",
+   "score": "1-0",
+   "d2": 27.474193090018066,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "R10",
+     "z": -2.7750075906804823
+    },
+    {
+     "statement": "A29",
+     "z": 2.1229921104819445
+    },
+    {
+     "statement": "S01",
+     "z": -1.7214979981261924
+    }
+   ]
+  },
+  {
+   "team": "Lorient",
+   "date": "2016-02-20",
+   "opponent": "Guingamp",
+   "venue": "home",
+   "score": "4-3",
+   "d2": 27.438100641501336,
+   "markers": [
+    "early_goal"
+   ],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 3.7371443242178977
+    },
+    {
+     "statement": "A30",
+     "z": 2.768328679102283
+    },
+    {
+     "statement": "R10",
+     "z": -2.6719689439627317
+    }
+   ]
+  },
+  {
+   "team": "Villarreal",
+   "date": "2016-04-03",
+   "opponent": "Eibar",
+   "venue": "away",
+   "score": "2-1",
+   "d2": 26.977646103634843,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 2.990527744070908
+    },
+    {
+     "statement": "S01",
+     "z": 2.5583363509827186
+    },
+    {
+     "statement": "S02",
+     "z": -1.09522925988892
+    }
+   ]
+  },
+  {
+   "team": "Las Palmas",
+   "date": "2016-01-25",
+   "opponent": "Levante UD",
+   "venue": "away",
+   "score": "2-3",
+   "d2": 26.751697243228488,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 4.066388284499518
+    },
+    {
+     "statement": "D26",
+     "z": 1.920000204967752
+    },
+    {
+     "statement": "D25",
+     "z": 1.2066096337472116
+    }
+   ]
+  },
+  {
+   "team": "Tottenham Hotspur",
+   "date": "2016-04-18",
+   "opponent": "Stoke City",
+   "venue": "away",
+   "score": "4-0",
+   "d2": 26.695488737029763,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.175327402056454
+    },
+    {
+     "statement": "A29",
+     "z": 1.515892270453064
+    },
+    {
+     "statement": "S02",
+     "z": -1.493247621572137
+    }
+   ]
+  },
+  {
+   "team": "Hellas Verona",
+   "date": "2016-04-25",
+   "opponent": "AC Milan",
+   "venue": "home",
+   "score": "2-1",
+   "d2": 26.6517918418229,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 4.456932659130627
+    },
+    {
+     "statement": "A30",
+     "z": 3.3273067069087423
+    },
+    {
+     "statement": "A31",
+     "z": 2.2574609403390204
+    }
+   ]
+  },
+  {
+   "team": "Sampdoria",
+   "date": "2016-03-05",
+   "opponent": "Hellas Verona",
+   "venue": "away",
+   "score": "3-0",
+   "d2": 26.59863706936896,
+   "markers": [
+    "early_goal",
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 3.5280181537503905
+    },
+    {
+     "statement": "R09",
+     "z": 1.6536877820074714
+    },
+    {
+     "statement": "R10",
+     "z": -1.3545346700050236
+    }
+   ]
+  },
+  {
+   "team": "Rayo Vallecano",
+   "date": "2016-01-23",
+   "opponent": "Celta Vigo",
+   "venue": "home",
+   "score": "3-0",
+   "d2": 26.57591748642626,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A29",
+     "z": 3.0405082774470324
+    },
+    {
+     "statement": "A30",
+     "z": 2.894107382268322
+    },
+    {
+     "statement": "D26",
+     "z": 1.1953494985777744
+    }
+   ]
+  },
+  {
+   "team": "Everton",
+   "date": "2016-02-03",
+   "opponent": "Newcastle United",
+   "venue": "home",
+   "score": "3-0",
+   "d2": 26.57069111416654,
+   "markers": [
+    "big_margin"
+   ],
+   "top_statements": [
+    {
+     "statement": "A30",
+     "z": 2.4973048167002414
+    },
+    {
+     "statement": "R12",
+     "z": -2.349756947365976
+    },
+    {
+     "statement": "R09",
+     "z": 1.2298075388386158
+    }
+   ]
+  },
+  {
+   "team": "Newcastle United",
+   "date": "2016-01-02",
+   "opponent": "Arsenal",
+   "venue": "away",
+   "score": "0-1",
+   "d2": 26.504193692163827,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "S02",
+     "z": 3.2167618662471043
+    },
+    {
+     "statement": "A31",
+     "z": 2.1557904478700225
+    },
+    {
+     "statement": "P15",
+     "z": 1.9065419589472237
+    }
+   ]
+  },
+  {
+   "team": "Eibar",
+   "date": "2016-05-08",
+   "opponent": "Real Betis",
+   "venue": "home",
+   "score": "1-1",
+   "d2": 26.261565183825883,
+   "markers": [],
+   "top_statements": [
+    {
+     "statement": "D26",
+     "z": 2.341721041193017
+    },
+    {
+     "statement": "A29",
+     "z": 2.280603522602878
+    },
+    {
+     "statement": "D25",
+     "z": 2.17833872158144
+    }
+   ]
+  }
+ ]
+}
